@@ -8,6 +8,7 @@ Shiori is a minimal, real-time bookmark manager built with:
 
 * **Next.js (App Router)**
 * **Supabase (Auth, Postgres, Realtime)**
+* **Drizzle ORM**
 * **Tailwind CSS**
 * **Deployed on Vercel**
 

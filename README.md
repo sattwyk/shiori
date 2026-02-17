@@ -20,6 +20,36 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Drizzle + Supabase
+
+Drizzle is configured for Supabase Postgres in:
+
+- `drizzle.config.ts`
+- `lib/db/client.ts`
+- `lib/db/schema.ts`
+- `drizzle/0000_rainy_matthew_murdock.sql`
+
+Add these variables to `.env.local`:
+
+```bash
+# Use the Supabase Shared Pooler URL for serverless/Next.js
+DATABASE_URL=postgresql://postgres.<project-ref>:<password>@aws-<region>.pooler.supabase.com:6543/postgres
+
+# Optional: cap local postgres-js pool size (default is 1 in this project)
+DB_POOL_MAX=1
+```
+
+Database scripts (Bun):
+
+```bash
+bun run db:generate
+bun run db:migrate
+bun run db:push
+bun run db:studio
+```
+
+The initial migration creates `bookmarks`, enables RLS, adds per-user policies, and adds the table to the `supabase_realtime` publication.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
