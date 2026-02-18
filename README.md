@@ -20,35 +20,77 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Drizzle + Supabase
+## Supabase Database Setup
 
-Drizzle is configured for Supabase Postgres in:
+Database schema and policies are managed in Supabase SQL editor/migrations.
 
-- `drizzle.config.ts`
-- `lib/db/client.ts`
-- `lib/db/schema.ts`
-- `drizzle/0000_rainy_matthew_murdock.sql`
+Required table:
 
-Add these variables to `.env.local`:
+- `public.bookmarks` with `id`, `user_id`, `title`, `url`, and `created_at`
+
+Required RLS policies:
+
+- `SELECT`: `user_id = auth.uid()`
+- `INSERT`: `user_id = auth.uid()`
+- `DELETE`: `user_id = auth.uid()`
+
+Required realtime settings:
+
+- Add table to publication:
+  - `alter publication supabase_realtime add table public.bookmarks;`
+- Set replica identity:
+  - `alter table public.bookmarks replica identity full;`
+
+## Supabase Auth (Google OAuth)
+
+Implemented routes:
+
+- `app/page.tsx` (single-page auth + bookmark UI)
+- `components/bookmark-app.tsx` (XState state machine for bookmark flows)
+- `proxy.ts` (session refresh)
+- `app/auth/callback/route.ts` (OAuth code exchange)
+- `app/auth/actions.ts` (server actions for sign in/sign out)
+- `app/api/bookmarks/route.ts` (add bookmark, server validation)
+- `app/api/bookmarks/[id]/route.ts` (delete bookmark, server validation)
+- `app/api/bookmarks/sync/route.ts` (sync guest local bookmarks after login)
+- `lib/validation/bookmark.ts` (shared Zod schema used client + server)
+- `components/bookmark-app.tsx` realtime channel (`INSERT` / `DELETE`) with snapshot reconciliation
+
+Homepage behavior:
+
+- Everyone sees the main bookmark form/list at `/`.
+- Unauthenticated users can add/delete bookmarks in browser localStorage.
+- A Google sign-up button appears in the top-right header.
+- After authentication, guest local bookmarks automatically sync to the user account.
+- Authenticated users see profile info, server-backed bookmarks, and sign-out.
+- Authenticated tabs receive realtime bookmark inserts/deletes without refresh.
+
+Required env vars:
 
 ```bash
-# Use the Supabase Shared Pooler URL for serverless/Next.js
-DATABASE_URL=postgresql://postgres.<project-ref>:<password>@aws-<region>.pooler.supabase.com:6543/postgres
-
-# Optional: cap local postgres-js pool size (default is 1 in this project)
-DB_POOL_MAX=1
+NEXT_PUBLIC_SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=...
 ```
 
-Database scripts (Bun):
+Supabase Dashboard configuration:
 
-```bash
-bun run db:generate
-bun run db:migrate
-bun run db:push
-bun run db:studio
-```
+- Authentication Providers:
+  - Enable Google provider.
+- URL Configuration:
+  - Site URL:
+    - Local: `http://localhost:3000`
+    - Production: your Vercel URL
+  - Redirect URLs:
+    - `http://localhost:3000/auth/callback`
+    - `https://<your-production-domain>/auth/callback`
 
-The initial migration creates `bookmarks`, enables RLS, adds per-user policies, and adds the table to the `supabase_realtime` publication.
+Google Cloud OAuth configuration:
+
+- Authorized JavaScript origins:
+  - `http://localhost:3000`
+  - `https://<your-production-domain>`
+- Authorized redirect URIs:
+  - `https://<project-ref>.supabase.co/auth/v1/callback`
 
 ## Learn More
 
