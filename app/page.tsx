@@ -55,21 +55,15 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     'Guest';
 
   return (
-    <div className='relative min-h-screen'>
-      {/* Background decoration */}
-      <div className='pointer-events-none absolute inset-0 overflow-hidden'>
-        <div className='absolute -top-40 -right-40 h-80 w-80 rounded-full bg-primary/5 blur-3xl' />
-        <div className='absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-chart-2/5 blur-3xl' />
-      </div>
+    <div className='bg-background min-h-screen'>
+      <BookmarkHeader
+        displayName={displayName}
+        isAuthenticated={Boolean(user)}
+      />
 
-      <main className='relative mx-auto min-h-screen w-full max-w-3xl px-4 py-8 sm:px-6'>
-        <BookmarkHeader
-          displayName={displayName}
-          isAuthenticated={Boolean(user)}
-        />
-
+      <main className='mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8'>
         {errorMessage ? (
-          <div className='mt-6 flex items-center gap-2 rounded-md border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm text-destructive'>
+          <div className='text-destructive mb-4 flex items-center gap-2 border border-destructive/30 bg-destructive/5 px-4 py-3 text-xs'>
             <svg
               className='h-4 w-4 shrink-0'
               fill='none'

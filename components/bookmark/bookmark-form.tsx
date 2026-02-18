@@ -41,24 +41,24 @@ export function BookmarkForm({
       variants={fadeIn}
       initial='hidden'
       animate='visible'
-      className='glass-card rounded-md p-6'
+      className='ring-foreground/10 bg-card text-card-foreground ring-1 p-4 sm:p-5'
     >
       {/* Header */}
       <div className='flex items-center justify-between'>
         <div className='flex items-center gap-2.5'>
-          <div className='flex h-8 w-8 items-center justify-center rounded-sm bg-primary/10 text-primary'>
+          <div className='bg-primary/10 text-primary flex h-8 w-8 items-center justify-center'>
             <Plus className='h-4 w-4' aria-hidden='true' />
           </div>
-          <h2 className='text-lg font-semibold'>Add bookmark</h2>
+          <h2 className='text-sm font-medium'>Add bookmark</h2>
         </div>
 
         {!isAuthenticated ? (
-          <span className='inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground'>
+          <span className='bg-secondary text-muted-foreground inline-flex items-center gap-1.5 px-2 py-1 text-xs'>
             <Globe className='h-3 w-3' aria-hidden='true' />
             Local only
           </span>
         ) : pendingSyncCount > 0 ? (
-          <span className='inline-flex items-center gap-1.5 rounded-full bg-warning/10 px-3 py-1 text-xs font-medium text-warning-foreground'>
+          <span className='bg-secondary text-secondary-foreground inline-flex items-center gap-1.5 px-2 py-1 text-xs'>
             <Loader2 className='h-3 w-3 animate-spin' aria-hidden='true' />
             {pendingSyncCount} pending
           </span>
@@ -66,7 +66,7 @@ export function BookmarkForm({
       </div>
 
       {/* Form */}
-      <div className='mt-5 space-y-4'>
+      <div className='mt-4 space-y-3'>
         {/* Title Input */}
         <div className='space-y-1.5'>
           <label htmlFor='bookmark-title' className='sr-only'>
@@ -85,7 +85,7 @@ export function BookmarkForm({
               value={title}
               onChange={(e) => onTitleChange(e.target.value)}
               onKeyDown={handleKeyDown}
-              className='w-full rounded border border-border bg-background py-3 pl-10 pr-4 text-sm placeholder:text-muted-foreground/60 transition-[border-color,box-shadow] focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none'
+              className='w-full border border-input bg-background py-2.5 pl-10 pr-3 text-xs placeholder:text-muted-foreground/60 transition-[border-color,box-shadow] focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring'
             />
           </div>
           <AnimatePresence>
@@ -95,12 +95,12 @@ export function BookmarkForm({
                 initial='hidden'
                 animate='visible'
                 exit='hidden'
-                className='flex items-center gap-1 text-xs text-destructive pl-1'
+                className='text-destructive flex items-center gap-1 pl-1 text-xs'
                 role='alert'
                 aria-live='polite'
               >
                 <span
-                  className='inline-block h-1 w-1 rounded-full bg-destructive'
+                  className='bg-destructive inline-block h-1 w-1'
                   aria-hidden='true'
                 />
                 {fieldErrors.title}
@@ -128,7 +128,7 @@ export function BookmarkForm({
               value={url}
               onChange={(e) => onUrlChange(e.target.value)}
               onKeyDown={handleKeyDown}
-              className='w-full rounded border border-border bg-background py-3 pl-10 pr-4 text-sm placeholder:text-muted-foreground/60 transition-[border-color,box-shadow] focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none'
+              className='w-full border border-input bg-background py-2.5 pl-10 pr-3 text-xs placeholder:text-muted-foreground/60 transition-[border-color,box-shadow] focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring'
             />
           </div>
           <AnimatePresence>
@@ -138,12 +138,12 @@ export function BookmarkForm({
                 initial='hidden'
                 animate='visible'
                 exit='hidden'
-                className='flex items-center gap-1 text-xs text-destructive pl-1'
+                className='text-destructive flex items-center gap-1 pl-1 text-xs'
                 role='alert'
                 aria-live='polite'
               >
                 <span
-                  className='inline-block h-1 w-1 rounded-full bg-destructive'
+                  className='bg-destructive inline-block h-1 w-1'
                   aria-hidden='true'
                 />
                 {fieldErrors.url}
@@ -158,7 +158,7 @@ export function BookmarkForm({
           disabled={isBusy}
           onClick={onSubmit}
           whileTap={tapScale}
-          className='group relative w-full overflow-hidden rounded bg-primary py-3 text-sm font-semibold text-primary-foreground shadow-md shadow-primary/25 transition-[box-shadow,opacity] hover:shadow-lg hover:shadow-primary/30 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+          className='bg-primary text-primary-foreground inline-flex h-8 w-full items-center justify-center gap-2 border border-transparent px-2.5 text-xs font-medium transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'
         >
           <span className='relative flex items-center justify-center gap-2'>
             {isBusy ? (

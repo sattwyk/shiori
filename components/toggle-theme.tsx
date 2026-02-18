@@ -24,7 +24,7 @@ export function ModeToggle() {
             transition={{ duration: 0.15 }}
           />
         }
-        className='relative inline-flex h-9 w-9 items-center justify-center rounded border border-border bg-background text-muted-foreground transition-[background-color,color] hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+        className='text-muted-foreground hover:bg-muted hover:text-foreground relative inline-flex h-9 w-9 items-center justify-center border border-input bg-background transition-[background-color,color] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'
       >
         <Sun
           className='h-4 w-4 scale-100 rotate-0 transition-[transform,opacity] dark:scale-0 dark:-rotate-90'
@@ -36,7 +36,7 @@ export function ModeToggle() {
         />
         <span className='sr-only'>Toggle theme</span>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align='end' className='min-w-32'>
+      <DropdownMenuContent align='end' className='min-w-28'>
         <DropdownMenuItem
           onClick={() => setTheme('light')}
           className='flex items-center gap-2'

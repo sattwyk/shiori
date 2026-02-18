@@ -39,11 +39,10 @@ export function BookmarkItem({
     <motion.article
       whileHover={hoverLift}
       whileTap={tapScale}
-      className='group glass-card flex items-center gap-4 rounded-md p-4 transition-shadow hover:shadow-md'
+      className='ring-foreground/10 bg-card text-card-foreground group flex items-center gap-3 ring-1 p-3 transition-colors hover:bg-muted/30'
     >
-      {' '}
       {/* Favicon */}
-      <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-secondary'>
+      <div className='bg-secondary flex h-9 w-9 shrink-0 items-center justify-center'>
         {faviconUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -65,14 +64,14 @@ export function BookmarkItem({
       </div>
       {/* Content */}
       <div className='min-w-0 flex-1'>
-        <h3 className='font-medium text-foreground truncate'>
+        <h3 className='truncate text-xs font-medium text-foreground'>
           {bookmark.title}
         </h3>
         <a
           href={bookmark.url}
           target='_blank'
           rel='noreferrer'
-          className='mt-0.5 inline-flex max-w-full items-center gap-1 rounded-sm text-sm text-muted-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group/link'
+          className='text-muted-foreground hover:text-foreground group/link mt-0.5 inline-flex max-w-full items-center gap-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'
         >
           <span className='truncate'>{formatUrl(bookmark.url)}</span>
           <ExternalLink
@@ -89,7 +88,7 @@ export function BookmarkItem({
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         transition={{ duration: 0.15 }}
-        className='flex h-9 w-9 shrink-0 items-center justify-center rounded-sm text-muted-foreground opacity-0 transition-[opacity,background-color,color] hover:bg-destructive/10 hover:text-destructive group-hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+        className='text-muted-foreground hover:bg-destructive/10 hover:text-destructive focus-visible:ring-ring flex h-8 w-8 shrink-0 items-center justify-center border border-transparent opacity-0 transition-[opacity,background-color,color] group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-40'
         aria-label='Delete bookmark'
       >
         <Trash2 className='h-4 w-4' aria-hidden='true' />

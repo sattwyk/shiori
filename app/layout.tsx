@@ -1,11 +1,16 @@
 import type { Metadata } from 'next';
-import { Inter, Geist_Mono } from 'next/font/google';
+import { Geist, Geist_Mono, JetBrains_Mono } from 'next/font/google';
 import { QueryProvider } from '@/components/query-provider';
 import { ThemeProvider } from '@/components/theme-provider';
 import './globals.css';
 
-const inter = Inter({
-  variable: '--font-inter',
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-sans',
+});
+
+const geistSans = Geist({
+  variable: '--font-geist-sans',
   subsets: ['latin'],
 });
 
@@ -32,20 +37,26 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en' suppressHydrationWarning>
+    <html
+      lang='en'
+      className={jetbrainsMono.variable}
+      suppressHydrationWarning
+    >
       <head>
         <meta
           name='theme-color'
-          content='#f8f8fa'
+          content='#ffffff'
           media='(prefers-color-scheme: light)'
         />
         <meta
           name='theme-color'
-          content='#1e1e22'
+          content='#24272f'
           media='(prefers-color-scheme: dark)'
         />
       </head>
-      <body className={`${inter.variable} ${geistMono.variable} antialiased`}>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
         <ThemeProvider
           attribute='class'
           defaultTheme='system'

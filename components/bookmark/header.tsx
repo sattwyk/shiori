@@ -14,47 +14,49 @@ export function BookmarkHeader({
   isAuthenticated,
 }: BookmarkHeaderProps) {
   return (
-    <header className='glass-card rounded-md px-6 py-5'>
-      <div className='flex items-center justify-between gap-4'>
+    <header className='bg-background/95 supports-[backdrop-filter]:bg-background/80 border-b backdrop-blur'>
+      <div className='mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8'>
         {/* Logo & Branding */}
-        <div className='flex items-center gap-3'>
-          <div className='flex h-10 w-10 items-center justify-center rounded bg-primary text-primary-foreground shadow-md shadow-primary/25'>
+        <div className='flex min-w-0 items-center gap-3'>
+          <div className='bg-primary text-primary-foreground flex h-10 w-10 shrink-0 items-center justify-center'>
             <Bookmark className='h-5 w-5' aria-hidden='true' />
           </div>
-          <div>
-            <h1 className='text-xl font-bold tracking-tight text-foreground'>
+          <div className='min-w-0'>
+            <h1 className='truncate text-base font-semibold text-foreground sm:text-lg'>
               Shiori
             </h1>
-            <p className='text-xs text-muted-foreground'>
+            <p className='text-muted-foreground truncate text-xs sm:text-sm'>
               Your bookmarks, everywhere
             </p>
           </div>
         </div>
 
         {/* User Section */}
-        <div className='flex items-center gap-3'>
+        <div className='flex items-center gap-2 sm:gap-3'>
           <ModeToggle />
 
           {isAuthenticated ? (
-            <div className='flex items-center gap-3'>
-              <div className='flex items-center gap-2.5 rounded bg-secondary/80 px-3 py-2'>
-                <div className='flex h-7 w-7 items-center justify-center rounded-sm bg-primary text-xs font-semibold text-primary-foreground'>
+            <div className='flex items-center gap-2 sm:gap-3'>
+              <div className='bg-secondary text-secondary-foreground flex items-center gap-2 px-2.5 py-1.5'>
+                <div className='bg-primary text-primary-foreground flex h-6 w-6 items-center justify-center text-xs font-medium'>
                   {displayName.slice(0, 1).toUpperCase()}
                 </div>
-                <span className='hidden text-sm font-medium sm:block'>
+                <span className='hidden max-w-44 truncate text-xs sm:block'>
                   {displayName}
                 </span>
               </div>
-              <SignOutButton />
+              <div className='shrink-0'>
+                <SignOutButton />
+              </div>
             </div>
           ) : (
             <form action={signInWithGoogle}>
               <button
                 type='submit'
-                className='group flex items-center gap-2 rounded bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-md shadow-primary/25 transition-[box-shadow,transform] hover:shadow-lg hover:shadow-primary/30 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+                className='bg-primary text-primary-foreground inline-flex h-9 items-center gap-2 border border-transparent px-3 text-xs font-medium transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'
               >
                 <svg
-                  className='h-4 w-4'
+                  className='h-3.5 w-3.5'
                   viewBox='0 0 24 24'
                   fill='currentColor'
                   aria-hidden='true'
@@ -71,12 +73,12 @@ export function BookmarkHeader({
         </div>
       </div>
 
-      {/* Tagline */}
       {!isAuthenticated && (
-        <p className='mt-4 text-sm text-muted-foreground border-t border-border/50 pt-4'>
-          ✨ Bookmarks save locally, no account needed. Sign in to sync them
-          across devices.
-        </p>
+        <div className='border-t'>
+          <p className='text-muted-foreground mx-auto w-full max-w-6xl px-4 py-2.5 text-xs sm:px-6 lg:px-8'>
+            Bookmarks save locally. Sign in with Google to sync across devices.
+          </p>
+        </div>
       )}
     </header>
   );

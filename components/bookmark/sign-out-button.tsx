@@ -19,7 +19,7 @@ export function SignOutButton() {
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.92 }}
         transition={{ duration: 0.15 }}
-        className='flex h-9 w-9 items-center justify-center rounded border border-border bg-background text-muted-foreground transition-[background-color,color,border-color] hover:bg-destructive/10 hover:text-destructive hover:border-destructive/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+        className='text-muted-foreground hover:bg-destructive/10 hover:text-destructive inline-flex h-9 w-9 items-center justify-center border border-input bg-background transition-[background-color,color,border-color] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'
         aria-label='Sign out'
       >
         <LogOut className='h-4 w-4' aria-hidden='true' />

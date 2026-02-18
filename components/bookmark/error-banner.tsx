@@ -20,7 +20,7 @@ export function BookmarkErrorBanner({
       initial='hidden'
       animate='visible'
       exit='exit'
-      className='flex items-center gap-3 rounded-md border border-destructive/20 bg-destructive/5 px-4'
+      className='border-destructive/30 bg-destructive/5 flex items-center gap-3 border px-4 py-2'
       role='alert'
       aria-live='polite'
     >
@@ -28,13 +28,13 @@ export function BookmarkErrorBanner({
         className='h-5 w-5 shrink-0 text-destructive'
         aria-hidden='true'
       />
-      <span className='flex-1 text-sm text-destructive'>{message}</span>
+      <span className='text-destructive flex-1 text-xs'>{message}</span>
       <div className='flex items-center gap-1'>
         {onRetry && (
           <button
             type='button'
             onClick={onRetry}
-            className='flex h-8 items-center gap-1.5 rounded-sm px-3 text-xs font-medium text-destructive transition-colors hover:bg-destructive/10'
+            className='text-destructive hover:bg-destructive/10 flex h-7 items-center gap-1.5 border border-transparent px-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'
           >
             <RefreshCw className='h-3.5 w-3.5' aria-hidden='true' />
             Retry
@@ -43,7 +43,7 @@ export function BookmarkErrorBanner({
         <button
           type='button'
           onClick={onDismiss}
-          className='flex h-8 w-8 items-center justify-center rounded-sm text-destructive transition-colors hover:bg-destructive/10'
+          className='text-destructive hover:bg-destructive/10 flex h-7 w-7 items-center justify-center border border-transparent transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'
           aria-label='Dismiss error'
         >
           <X className='h-4 w-4' aria-hidden='true' />

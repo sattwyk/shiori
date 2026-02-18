@@ -208,49 +208,59 @@ export function BookmarkApp({
 
   return (
     <LayoutGroup>
-      <section className='mt-8 flex flex-col gap-5'>
-        <AnimatePresence>
-          {globalError ? (
-            <BookmarkErrorBanner
-              message={globalError}
-              onDismiss={() => send({ type: 'DISMISS_ERROR' })}
-              onRetry={
-                isMachineAuthenticated && pendingSyncCount > 0
-                  ? () => send({ type: 'RETRY_SYNC' })
-                  : undefined
-              }
+      <section className='flex w-full flex-col gap-6'>
+        <section>
+          <div className='text-muted-foreground mb-2 px-0.5 text-xs font-medium'>
+            Composer
+          </div>
+          <AnimatePresence>
+            {globalError ? (
+              <BookmarkErrorBanner
+                message={globalError}
+                onDismiss={() => send({ type: 'DISMISS_ERROR' })}
+                onRetry={
+                  isMachineAuthenticated && pendingSyncCount > 0
+                    ? () => send({ type: 'RETRY_SYNC' })
+                    : undefined
+                }
+              />
+            ) : null}
+          </AnimatePresence>
+
+          <motion.div
+            layout='position'
+            transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
+          >
+            <BookmarkForm
+              title={title}
+              url={url}
+              isBusy={isFormBusy}
+              isAuthenticated={isAuthenticated}
+              pendingSyncCount={pendingSyncCount}
+              fieldErrors={fieldErrors}
+              isSyncing={isSyncing}
+              onTitleChange={(value) => send({ type: 'TITLE_CHANGED', value })}
+              onUrlChange={(value) => send({ type: 'URL_CHANGED', value })}
+              onSubmit={() => send({ type: 'SUBMIT_ADD' })}
             />
-          ) : null}
-        </AnimatePresence>
+          </motion.div>
+        </section>
 
-        <motion.div
-          layout='position'
-          transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
-        >
-          <BookmarkForm
-            title={title}
-            url={url}
-            isBusy={isFormBusy}
-            isAuthenticated={isAuthenticated}
-            pendingSyncCount={pendingSyncCount}
-            fieldErrors={fieldErrors}
-            isSyncing={isSyncing}
-            onTitleChange={(value) => send({ type: 'TITLE_CHANGED', value })}
-            onUrlChange={(value) => send({ type: 'URL_CHANGED', value })}
-            onSubmit={() => send({ type: 'SUBMIT_ADD' })}
-          />
-        </motion.div>
-
-        <motion.div
-          layout='position'
-          transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
-        >
-          <BookmarkList
-            bookmarks={bookmarks}
-            isBusy={isBusy}
-            onDeleteAction={(id) => send({ type: 'DELETE_BOOKMARK', id })}
-          />
-        </motion.div>
+        <section>
+          <div className='text-muted-foreground mb-2 px-0.5 text-xs font-medium'>
+            Bookmarks
+          </div>
+          <motion.div
+            layout='position'
+            transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
+          >
+            <BookmarkList
+              bookmarks={bookmarks}
+              isBusy={isBusy}
+              onDeleteAction={(id) => send({ type: 'DELETE_BOOKMARK', id })}
+            />
+          </motion.div>
+        </section>
       </section>
     </LayoutGroup>
   );
